@@ -9,8 +9,10 @@
     <ScpslReferences Condition="'$(ScpslReferences)' == ''">$(SL_REFERENCES)</ScpslReferences>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Northwood.LabAPI" Version="1.1.7" />
-    <Reference Include="Assembly-CSharp" HintPath="$(ScpslReferences)\Assembly-CSharp.dll" Private="false" />
+    <PackageReference Include="Northwood.LabAPI" Version="1.1.7" Condition="!Exists('$(ScpslReferences)\LabApi.dll')" />
+    <Reference Include="LabApi" HintPath="$(ScpslReferences)\LabApi.dll" Private="false" Condition="Exists('$(ScpslReferences)\LabApi.dll')" />
+    <Reference Include="Assembly-CSharp" HintPath="$(ScpslReferences)\Assembly-CSharp.dll" Private="false" Condition="!Exists('$(ScpslReferences)\Northwood.SCPSL.dll')" />
+    <Reference Include="Northwood.SCPSL" HintPath="$(ScpslReferences)\Northwood.SCPSL.dll" Private="false" Condition="Exists('$(ScpslReferences)\Northwood.SCPSL.dll')" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(ScpslReferences)\UnityEngine.CoreModule.dll" Private="false" />
     <Reference Include="Mirror" HintPath="$(ScpslReferences)\Mirror.dll" Private="false" />
   </ItemGroup>

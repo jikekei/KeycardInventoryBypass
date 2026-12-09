@@ -1,10 +1,18 @@
 # KeycardInventoryBypass (LabAPI)
 
+## SCP:SL 15.0 Public Beta
+
+使用目标专服的 SCPSL_Data/Managed 目录构建。15.0 使用内置的 LabApi.dll 与 Northwood.SCPSL.dll；旧构建仍可使用 Assembly-CSharp.dll。请为不同游戏版本分别编译，不要混用 DLL。
+
+    dotnet build .\LabAPI\KeycardInventoryBypass.LabAPI.csproj -c Release -p:ScpslReferences="C:\SCPServer-15Beta\SCPSL_Data\Managed" -o outputs/scpsl-15-beta
+
+已在构建 27216658 的独立 LabAPI 测试服，用游戏假人对真实门验证：无卡、权限不足的卡、锁门均不放行，正确且未手持的背包钥匙卡可以开门。未用真实客户端联机验证。
+
 这是 LabAPI 版本。玩家与门交互时，如果手持物品没有开门权限，插件会检查背包中的钥匙卡；找到具备该门全部权限的卡后允许开门。锁住的门、已取消的交互和无钥匙卡权限要求的门不会被改动。Gate A/B 使用 `ExitGates` 权限，`ScpOverride` 不作为钥匙卡要求。
 
 ## 构建
 
-需要 .NET SDK、LabAPI 1.1.7 的 NuGet 包，以及与服务器版本一致的 SCP:SL 服务端 `SCPSL_Data/Managed` 目录。
+需要 .NET SDK 和与目标游戏版本一致的 SCP:SL 专服 Managed 目录。如果旧版参考目录没有 LabApi.dll，将使用 LabAPI 1.1.7 NuGet 包。
 
 ```powershell
 dotnet build .\LabAPI\KeycardInventoryBypass.LabAPI.csproj -c Release -p:ScpslReferences="C:\path\to\SCPSL_Data\Managed"
